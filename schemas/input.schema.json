@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WdBlink/market-mainline/blob/main/schemas/input.schema.json",
+  "title": "Market Mainline input v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "market-mainline-input-v1"
+    },
+    "signal_date": {
+      "type": "string",
+      "pattern": "^(?:[0-9]{8}|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+    },
+    "universe": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "as_of": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{8}|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+        },
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{6}\\.(SH|SZ|BJ)$"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "source",
+        "as_of",
+        "members"
+      ],
+      "additionalProperties": false
+    },
+    "classification": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "as_of": {
+          "type": "string",
+          "pattern": "^(?:[0-9]{8}|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+        }
+      },
+      "required": [
+        "name",
+        "source",
+        "as_of"
+      ],
+      "additionalProperties": false
+    },
+    "amount_unit": {
+      "enum": [
+        "CNY",
+        "thousand_CNY"
+      ]
+    },
+    "sessions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(?:[0-9]{8}|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+      }
+    },
+    "industries": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[0-9]{6}\\.(SH|SZ|BJ)$"
+      },
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "histories": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[0-9]{6}\\.(SH|SZ|BJ)$"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "trade_date": {
+              "type": "string",
+              "pattern": "^(?:[0-9]{8}|[0-9]{4}-[0-9]{2}-[0-9]{2})$"
+            },
+            "ts_code": {
+              "type": "string",
+              "pattern": "^[0-9]{6}\\.(SH|SZ|BJ)$"
+            },
+            "close": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "adj_factor": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "amount": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "suspended": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "trade_date"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "signal_date",
+    "universe",
+    "classification",
+    "amount_unit",
+    "sessions",
+    "industries",
+    "histories"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,37 @@
+{
+  "status": "ok",
+  "reason": null,
+  "window_start": "2026-10-19",
+  "window_session_count": 26,
+  "price_ratio": 1.0,
+  "classified_valid_ratio": 1.0,
+  "leading_industries": [
+    "Synthetic Solar",
+    "Synthetic Industrials"
+  ],
+  "candidate_codes": [
+    "990001.SZ",
+    "990002.SZ",
+    "990003.SZ",
+    "990004.SZ",
+    "990005.SZ",
+    "990006.SZ"
+  ],
+  "benchmark": {
+    "return5": 0.02083333333333337,
+    "return20": 0.09523809523809523
+  },
+  "industry_scores": {
+    "Synthetic Solar": 1.0,
+    "Synthetic Industrials": 0.7333333333333334
+  },
+  "stock_990001": {
+    "return20": 0.36363636363636354,
+    "adjusted_ma20": 131.0,
+    "amount5": 10000.0,
+    "amount20": 20000.0,
+    "amount_ratio": 2.0,
+    "score": 0.8
+  },
+  "empty_pool_candidate_count": 0
+}

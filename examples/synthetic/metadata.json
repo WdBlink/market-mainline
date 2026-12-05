@@ -1,0 +1,15 @@
+{
+  "schema": "market-mainline-input-v1",
+  "signal_date": "2026-11-23",
+  "universe": {
+    "name": "Synthetic 12-stock universe",
+    "as_of": "2026-11-23",
+    "source": "synthetic example; not exchange membership"
+  },
+  "classification": {
+    "name": "Synthetic industries",
+    "as_of": "2026-11-23",
+    "source": "invented labels; not historical industry data"
+  },
+  "amount_unit": "thousand_CNY"
+}
