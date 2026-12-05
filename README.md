@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="docs/images/cover.png" alt="Market Mainline Cover" width="100%">
-</p>
-
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-mainline-dark.svg">
