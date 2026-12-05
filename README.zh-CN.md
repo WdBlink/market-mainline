@@ -1,10 +1,31 @@
-# Market Mainline
+<p align="center">
+  <img src="docs/images/cover.png" alt="Market Mainline 封面" width="100%">
+</p>
 
-[English](README.md) · [离线示例](#离线示例) · [准备数据](#准备自己的数据) · [算法](docs/algorithm.md) · [输入输出](docs/input-output.md)
+<h1 align="center">
+  <img src="assets/logo.svg" width="32" height="32" alt="Logo" align="top">
+  Market Mainline
+</h1>
+
+<p align="center">
+  <strong>在调用者声明的 A 股股票池内，可解释地识别行业主线</strong><br>
+  <sub>Python 3.11–3.14 · 库 + CLI · Linux / macOS · 运行时零第三方依赖</sub>
+</p>
+
+[English](README.md) · [功能](#功能) · [离线示例](#离线示例) · [准备数据](#准备自己的数据) · [算法](docs/algorithm.md) · [输入输出](docs/input-output.md) · [限制](#限制) · [许可](#开发与许可)
 
 Market Mainline 在调用者声明的 A 股股票池内识别行业主线，并对符合可选资格池的研究候选排序。
 
 工具提供 Python 3.11+ 库和 CLI，核心运行时零第三方依赖，算法固定。它比较复权价格收益、行业上涨广度及原始成交额份额变化。最初研究范围是当前沪深 300 快照；公开版本接受任意非空、使用支持代码格式的声明股票池。工具不核验成分或上市真实性，任意股票池和历史股票池均无盈利验证。
+
+## 功能
+
+- **算法固定、可审计。** 四个加权信号——20 日与 5 日相对收益、上涨广度、成交额份额比——外加硬门槛，不提供任何调参开关。
+- **先看股票池，再看候选池。** 行业主线在完整声明股票池上计算，再与可选资格池取交集；资格池只能缩小候选范围。
+- **允许回答"没有明确主线"。** 三种明确状态（`ok`、`no_clear_mainline`、`unavailable`），并给出行业与个股层面的原因，而不是强行给出结果。
+- **数据质量门槛。** 26 个交易日、全局与行业覆盖率至少 80%、停牌与缺失 bar 排除，以及带路径的错误码；具名输出文件不会被覆盖。
+- **确定性、零依赖。** 只用标准库；相同输入产生相同字节。提供 JSON 输入、CSV 转换、Python API 和 CLI。
+- **边界诚实。** 分数只是声明股票池内的排名，不是概率、资金净流入，也不是已验证的交易表现。
 
 ## 离线示例
 
@@ -106,6 +127,18 @@ print(dump_result({
 主线仅相对于声明股票池，不代表全市场或主题主线。带日期的快照不是历史时点重建。`as_of` 声明快照日期，不是下载时间；次日下载不能证明数据在信号日已经可知。当前行业或成员应用于旧价格可能产生偏差。工具输出调用者声明，不核验来源或时效。
 
 缺失或陈旧字段会降低覆盖率。窗口内任意已确认停牌，包括盘中部分停牌，都保守排除该成员。未知停牌证据另行报告，不等于可交易证明。代码格式合格不代表真实上市。普通浮点计算精度有限，算术溢出明确报错。本方法没有盈利验证，也没有券商集成。
+
+## 技术栈
+
+- **运行时：** Python 3.11–3.14，只用标准库。
+- **打包：** setuptools 构建后端；从本仓库或本地构建的 wheel 安装。
+- **开发：** pytest、wheel 构建，以及干净安装后的离线验证脚本。
+- **CI：** GitHub Actions 在 Python 3.11、3.12、3.13、3.14 上执行测试、wheel 构建和离线验证。
+- **数据：** JSON 输入与 CSV 文件；不包含供应商 SDK、数据库或网络客户端。
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=WdBlink/market-mainline&type=Date)](https://star-history.com/#WdBlink/market-mainline&Date)
 
 ## 开发与许可
 

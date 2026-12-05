@@ -1,10 +1,31 @@
-# Market Mainline
+<p align="center">
+  <img src="docs/images/cover.png" alt="Market Mainline Cover" width="100%">
+</p>
 
-[简体中文](README.zh-CN.md) · [Offline demo](#offline-demo) · [Your data](#assemble-your-data) · [Algorithm](docs/algorithm.md) · [Input/output](docs/input-output.md)
+<h1 align="center">
+  <img src="assets/logo.svg" width="32" height="32" alt="Logo" align="top">
+  Market Mainline
+</h1>
+
+<p align="center">
+  <strong>Explainable industry leadership detection inside a declared A-share universe</strong><br>
+  <sub>Python 3.11–3.14 · Library + CLI · Linux / macOS · Zero runtime dependencies</sub>
+</p>
+
+[简体中文](README.zh-CN.md) · [Features](#features) · [Offline demo](#offline-demo) · [Your data](#assemble-your-data) · [Algorithm](docs/algorithm.md) · [Input/output](docs/input-output.md) · [Limits](#limits) · [License](#development-and-license)
 
 Market Mainline ranks industry leadership and eligible research candidates inside a caller-declared A-share universe.
 
 It is a Python 3.11+ library and CLI with zero runtime dependencies and one fixed method. It compares adjusted-price returns, breadth, and original turnover shares. Its original research scope was a current CSI300 snapshot; it accepts any nonempty declared universe with supported identifiers. It does not verify membership or listing existence, and arbitrary or historical universes have no profitability validation.
+
+## Features
+
+- **Fixed, auditable method.** Four weighted signals — relative 20- and 5-session returns, positive-return breadth, and turnover-share ratio — plus hard gates. There are no tuning flags.
+- **Universe first, pool second.** Industry leadership is computed over the entire declared universe, then intersected with your optional eligibility list. That list can only narrow candidates.
+- **It can say "no clear mainline".** Three explicit statuses (`ok`, `no_clear_mainline`, `unavailable`) with per-industry and per-stock reasons, instead of forcing a result.
+- **Data-quality gates.** 26 sessions, at least 80% global and per-industry coverage, suspension and missing-bar exclusions, and coded errors with paths. Named output files are never overwritten.
+- **Deterministic and dependency-free.** Standard library only; identical input produces identical bytes. JSON input, CSV converter, Python API, and CLI.
+- **Honest scope.** Scores are ranks inside your declared universe. They are not probabilities, net capital inflows, or validated trading performance.
 
 ## Offline demo
 
@@ -106,6 +127,18 @@ print(dump_result({
 Leadership is relative to the declared universe, not all-market or thematic leadership. A dated snapshot is not historical point-in-time reconstruction. `as_of` declares a snapshot date, not the download time; a next-day download does not prove prior availability. Applying current classification or membership to old prices can bias interpretation. The tool reports caller declarations and cannot verify their provenance or freshness.
 
 Missing or stale fields can reduce coverage. Confirmed suspension anywhere in the window excludes a member conservatively, including partial-day events. Unknown suspension evidence is reported separately and does not certify trading eligibility. Identifier syntax does not establish listing validity. Ordinary finite float arithmetic has finite precision; arithmetic overflow fails explicitly. This method has no profitability validation and no broker integration.
+
+## Tech stack
+
+- **Runtime:** Python 3.11–3.14, standard library only.
+- **Packaging:** setuptools build backend; install from this repository or a locally built wheel.
+- **Development:** pytest, wheel build, and a clean-install offline smoke script.
+- **CI:** GitHub Actions runs tests, wheel build, and offline smoke on Python 3.11, 3.12, 3.13, and 3.14.
+- **Data:** JSON input and CSV files; no provider SDK, database, or network client.
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=WdBlink/market-mainline&type=Date)](https://star-history.com/#WdBlink/market-mainline&Date)
 
 ## Development and license
 
