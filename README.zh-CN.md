@@ -3,7 +3,10 @@
 </p>
 
 <h1 align="center">
-  <img src="assets/logo.svg" width="32" height="32" alt="Logo" align="top">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-mainline-dark.svg">
+    <img src="assets/logo-mainline.svg" width="32" height="32" alt="Market Mainline 标识" align="top">
+  </picture>
   Market Mainline
 </h1>
 
@@ -12,7 +15,13 @@
   <sub>Python 3.11–3.14 · 库 + CLI · Linux / macOS · 运行时零第三方依赖</sub>
 </p>
 
-[English](README.md) · [功能](#功能) · [离线示例](#离线示例) · [准备数据](#准备自己的数据) · [算法](docs/algorithm.md) · [输入输出](docs/input-output.md) · [限制](#限制) · [许可](#开发与许可)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/WdBlink/market-mainline?label=license" alt="MIT 许可"></a>
+  <a href="https://github.com/WdBlink/market-mainline/actions/workflows/ci.yml"><img src="https://github.com/WdBlink/market-mainline/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/python-3.11%E2%80%933.14-3776AB" alt="Python 3.11–3.14">
+</p>
+
+[English](README.md) · [功能](#功能) · [离线示例](#离线示例) · [命令行](#命令行参考) · [准备数据](#准备自己的数据) · [算法](docs/algorithm.md) · [输入输出](docs/input-output.md) · [限制](#限制) · [许可](#开发与许可)
 
 Market Mainline 在调用者声明的 A 股股票池内识别行业主线，并对符合可选资格池的研究候选排序。
 
@@ -63,6 +72,23 @@ python -m market_mainline analyze --input examples/synthetic/input.json
 样例含 12 只虚构股票和 26 个虚构工作日。Solar 组复权价格增长更快，成交额份额上升；Industrials 组也通过固定门槛。分数只用于研究池内排序，既不是概率，也不是资金净流入。
 
 `ok` 表示至少一个行业通过数据与市场门槛。`no_clear_mainline` 表示全局覆盖合格但没有选中行业，也包括每个行业的数据都不足的情况。`unavailable` 表示交易日不足或全局覆盖低于 80%。候选排名从 1 开始，两项全局覆盖率的分母都是声明股票总数。
+
+## 命令行参考
+
+`-` 对 `analyze --input` 表示标准输入，对任何 `--output` 表示标准输出。具名输出文件以独占方式创建，不会被覆盖。
+
+| 命令 | 参数 | 含义 |
+| --- | --- | --- |
+| `analyze` | `--input` | 输入 JSON 路径，或 `-` 表示标准输入。必填。 |
+| `analyze` | `--eligible-codes` | 含声明代码唯一子集的 JSON 文件。可选。 |
+| `analyze` | `--output` | 新输出路径，或 `-` 表示标准输出（默认）。 |
+| `from-csv` | `--metadata` | metadata 文件路径。必填。 |
+| `from-csv` | `--sessions` | sessions 文件路径。必填。 |
+| `from-csv` | `--members` | members 文件路径。必填。 |
+| `from-csv` | `--bars` | bars 文件路径。必填。 |
+| `from-csv` | `--output` | 新输出路径，或 `-` 表示标准输出（默认）。 |
+
+完整结构、错误码与状态见[输入输出参考](docs/input-output.md)。
 
 ## 限定研究候选池
 
@@ -135,10 +161,6 @@ print(dump_result({
 - **开发：** pytest、wheel 构建，以及干净安装后的离线验证脚本。
 - **CI：** GitHub Actions 在 Python 3.11、3.12、3.13、3.14 上执行测试、wheel 构建和离线验证。
 - **数据：** JSON 输入与 CSV 文件；不包含供应商 SDK、数据库或网络客户端。
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=WdBlink/market-mainline&type=Date)](https://star-history.com/#WdBlink/market-mainline&Date)
 
 ## 开发与许可
 
