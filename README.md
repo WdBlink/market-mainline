@@ -1,9 +1,8 @@
-<p align="center">
-  <img src="docs/images/cover.png" alt="Market Mainline Cover" width="100%">
-</p>
-
 <h1 align="center">
-  <img src="assets/logo.svg" width="32" height="32" alt="Logo" align="top">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-mainline-dark.svg">
+    <img src="assets/logo-mainline.svg" width="32" height="32" alt="Market Mainline logo" align="top">
+  </picture>
   Market Mainline
 </h1>
 
@@ -12,7 +11,13 @@
   <sub>Python 3.11–3.14 · Library + CLI · Linux / macOS · Zero runtime dependencies</sub>
 </p>
 
-[简体中文](README.zh-CN.md) · [Features](#features) · [Offline demo](#offline-demo) · [Your data](#assemble-your-data) · [Algorithm](docs/algorithm.md) · [Input/output](docs/input-output.md) · [Limits](#limits) · [License](#development-and-license)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/WdBlink/market-mainline?label=license" alt="MIT License"></a>
+  <a href="https://github.com/WdBlink/market-mainline/actions/workflows/ci.yml"><img src="https://github.com/WdBlink/market-mainline/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/python-3.11%E2%80%933.14-3776AB" alt="Python 3.11–3.14">
+</p>
+
+[简体中文](README.zh-CN.md) · [Features](#features) · [Offline demo](#offline-demo) · [CLI](#cli-reference) · [Your data](#assemble-your-data) · [Algorithm](docs/algorithm.md) · [Input/output](docs/input-output.md) · [Limits](#limits) · [License](#development-and-license)
 
 Market Mainline ranks industry leadership and eligible research candidates inside a caller-declared A-share universe.
 
@@ -63,6 +68,23 @@ The full output contains diagnostics. This is a short projection of the observed
 The sample has 12 invented stocks and 26 invented weekday sessions. Its Solar group has faster adjusted-price growth and a rising turnover share. Industrials also passes the fixed gates. Scores order the research pool; they are neither probabilities nor net capital inflows.
 
 `ok` means at least one industry passed the data and market gates. `no_clear_mainline` means global coverage passed but no industry was selected, including when every industry's data is insufficient. `unavailable` means the calendar is short or global coverage is below 80%. Candidate ranks start at 1. Both coverage ratios use the entire declared member count as denominator.
+
+## CLI reference
+
+`-` means stdin for `analyze --input` and stdout for any `--output`. Named output files are created exclusively and never overwritten.
+
+| Command | Flag | Meaning |
+| --- | --- | --- |
+| `analyze` | `--input` | Input JSON path, or `-` for stdin. Required. |
+| `analyze` | `--eligible-codes` | JSON file with a unique subset of declared identifiers. Optional. |
+| `analyze` | `--output` | New output path, or `-` for stdout (default). |
+| `from-csv` | `--metadata` | Metadata file path. Required. |
+| `from-csv` | `--sessions` | Sessions file path. Required. |
+| `from-csv` | `--members` | Members file path. Required. |
+| `from-csv` | `--bars` | Bars file path. Required. |
+| `from-csv` | `--output` | New output path, or `-` for stdout (default). |
+
+Complete shapes, errors and statuses are in the [input/output reference](docs/input-output.md).
 
 ## Restrict the research pool
 
@@ -135,10 +157,6 @@ Missing or stale fields can reduce coverage. Confirmed suspension anywhere in th
 - **Development:** pytest, wheel build, and a clean-install offline smoke script.
 - **CI:** GitHub Actions runs tests, wheel build, and offline smoke on Python 3.11, 3.12, 3.13, and 3.14.
 - **Data:** JSON input and CSV files; no provider SDK, database, or network client.
-
-## Star History
-
-[![Star History Chart](https://api.star-history.com/svg?repos=WdBlink/market-mainline&type=Date)](https://star-history.com/#WdBlink/market-mainline&Date)
 
 ## Development and license
 
